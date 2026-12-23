@@ -71,6 +71,8 @@ endif()
 
 # 五、字符串
 
+# 字符串的两种模式匹配算法（略）
+
 # 六、树和二叉树
 # 树模块公共 ADT 库（二叉树节点 + 顺序栈/顺序队列）
 if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Tree/common_adt")
@@ -105,8 +107,37 @@ endif()
 
 
 # 七、图
+# 图的通用数据结构库（栈和队列，存顶点下标）
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Gragh/common_adt")
+    add_subdirectory("Gragh/common_adt")
+else()
+    message(WARNING "Skipping missing subdirectory: Gragh/common_adt")
+endif()
+
+# 遍历图（邻接矩阵版，静态库）
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Gragh/Traversing_gragh/ADMVERSION")
+    add_subdirectory("Gragh/Traversing_gragh/ADMVERSION")
+else()
+    message(WARNING "Skipping missing subdirectory: Gragh/Traversing_gragh/ADMVERSION")
+endif()
+
 # 八、查找算法
+
 # 九、排序算法
+# 排序模块公共 ADT 库（队列/单链表/静态链表，服务基数排序）
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Sorting Algorithm/common_adt")
+    add_subdirectory("Sorting Algorithm/common_adt")
+else()
+    message(WARNING "Skipping missing subdirectory: Sorting Algorithm/common_adt")
+endif()
+
+# 基数排序
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Sorting Algorithm/RadixSort")
+    add_subdirectory("Sorting Algorithm/RadixSort")
+else()
+    message(WARNING "Skipping missing subdirectory: Sorting Algorithm/RadixSort")
+endif()
+
 # 十、算法效率分析
 
 # add_subdirectory("Sequential_List")

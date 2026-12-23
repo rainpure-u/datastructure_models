@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+
 // 构造next数组，非常重要
 void getNext(char *T,int next[])
 {
